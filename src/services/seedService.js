@@ -254,6 +254,11 @@ const ensureSeedData = async (env) => {
   await ensureIndexes();
 };
 
+const ensureStartupMaintenance = async () => {
+  await ensureIndexes();
+};
+
 module.exports = {
-  ensureSeedData
+  ensureSeedData,
+  ensureStartupMaintenance
 };

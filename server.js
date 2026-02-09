@@ -1,7 +1,7 @@
 const { env } = require('./src/config/env');
 const { connectToDb } = require('./database/db');
 const { createApp } = require('./src/app');
-const { ensureSeedData } = require('./src/services/seedService');
+const { ensureStartupMaintenance } = require('./src/services/seedService');
 
 const logFatalAndExit = (label, error) => {
   const message = error instanceof Error ? `${error.message}\n${error.stack}` : String(error);
@@ -20,7 +20,7 @@ process.on('unhandledRejection', (reason) => {
 (async () => {
   try {
     await connectToDb();
-    await ensureSeedData(env);
+    await ensureStartupMaintenance();
 
     const app = createApp();
     const server = app.listen(env.port, () => {
