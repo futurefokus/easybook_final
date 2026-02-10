@@ -42,15 +42,6 @@
     <div class="form-card" style="max-width: 840px;">
       <form action="/bookings" method="GET" class="contact-form">
         <div class="form-group">
-          <label for="status">Status</label>
-          <select id="status" name="status" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px;">
-            <option value="" {{statusAllSelected}}>All</option>
-            <option value="confirmed" {{statusConfirmedSelected}}>Confirmed</option>
-            <option value="cancelled" {{statusCancelledSelected}}>Cancelled</option>
-          </select>
-        </div>
-
-        <div class="form-group">
           <label for="scope">Visibility</label>
           <select id="scope" name="scope" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px;">
             {{scopeOptions}}

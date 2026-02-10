@@ -66,6 +66,13 @@
             <a href="/hotels" class="btn btn-outline">Back to list</a>
           </div>
 
+          <div
+            id="hotelPresenceConfig"
+            data-enabled="{{presenceEnabled}}"
+            data-hotel-id="{{id}}"
+            data-heartbeat-seconds="{{heartbeatEvery}}"
+          ></div>
+
         </div>
       </div>
     </div>
@@ -78,6 +85,7 @@
   </footer>
 
   <script src="/guest-booking.js"></script>
+  <script src="/hotel-presence-heartbeat.js"></script>
 
 <script src='/nav-auth.js'></script>
 </body>

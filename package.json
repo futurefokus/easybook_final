@@ -1,23 +1,16 @@
 {
   "name": "easybook",
   "version": "1.0.0",
-  "description": "",
+  "description": "EasyBooking backend migrated to Go",
   "main": "index.js",
   "scripts": {
-    "start": "node server.js",
-    "role": "node scripts/role.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "go run ./cmd/server",
+    "role": "go run ./cmd/role",
+    "test": "go test ./..."
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "dependencies": {
-    "bcrypt": "^6.0.0",
-    "connect-mongo": "^6.0.0",
-    "dotenv": "^17.2.3",
-    "express": "^5.2.1",
-    "express-session": "^1.19.0",
-    "mongodb": "^7.0.0"
-  }
+  "dependencies": {}
 }
