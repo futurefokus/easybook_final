@@ -22,6 +22,5 @@ const createContactRequest = async ({ name, phone, city, email, message }) => {
 };
 
 module.exports = {
-  CONTACT_COLLECTION,
   createContactRequest
 };

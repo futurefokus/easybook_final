@@ -10,8 +10,7 @@ const {
   updateHotelById,
   deleteHotelById,
   distinctHotelCities,
-  rateHotelById,
-  ALLOWED_HOTEL_FIELDS
+  rateHotelById
 } = require('../models/hotelModel');
 const { validateHotelPayload } = require('../utils/validation');
 const { getPagination, getPaginationMeta } = require('../utils/pagination');
@@ -20,6 +19,8 @@ const { renderAuthControls, renderPaginationBar, getSafeRedirectPath } = require
 const { env } = require('../config/env');
 
 const isAdminUser = (req) => req.currentUser?.role === 'admin';
+const notFoundPagePath = path.join(process.cwd(), 'views', '404.html');
+const sendNotFoundPage = (res, statusCode = 404) => res.status(statusCode).sendFile(notFoundPagePath);
 
 const buildHotelImageUrl = (hotel) => {
   const customImage = String(hotel.imageUrl || '').trim();
@@ -185,18 +186,6 @@ const renderHotelsPage = async (req, res) => {
     `<option value="${escapeHtml(item.value)}" ${item.value === sort ? 'selected' : ''}>${escapeHtml(item.label)}</option>`
   ).join('');
 
-  const queryString = new URLSearchParams({
-    q,
-    city,
-    minPrice,
-    maxPrice,
-    minRating,
-    sort,
-    fields,
-    page: String(pagination.page),
-    limit: String(pagination.limit)
-  }).toString();
-
   const paginationBar = renderPaginationBar({
     meta,
     basePath: '/hotels',
@@ -238,8 +227,6 @@ const renderHotelsPage = async (req, res) => {
     minRating,
     ratingOptions: safeHtml(ratingOptions),
     sortOptions: safeHtml(sortOptions),
-    fields,
-    apiUrl: `/api/hotels?${queryString}`,
     manageAction: safeHtml(manageAction),
     authControls: safeHtml(renderAuthControls(req, '/hotels')),
     paginationBar: safeHtml(paginationBar),
@@ -289,12 +276,12 @@ const createHotelFromPage = async (req, res) => {
 
 const renderHotelDetailsPage = async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
-    return res.status(400).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 400);
   }
 
   const hotel = await findHotelById(req.params.id);
   if (!hotel) {
-    return res.status(404).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 404);
   }
 
   const amenitiesText = Array.isArray(hotel.amenities) ? hotel.amenities.join(', ') : '';
@@ -364,12 +351,12 @@ const renderHotelDetailsPage = async (req, res) => {
 
 const renderEditHotelPage = async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
-    return res.status(400).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 400);
   }
 
   const hotel = await findHotelById(req.params.id);
   if (!hotel) {
-    return res.status(404).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 404);
   }
 
   return res.send(renderView('hotels-edit.html', {
@@ -390,7 +377,7 @@ const renderEditHotelPage = async (req, res) => {
 
 const updateHotelFromPage = async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
-    return res.status(400).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 400);
   }
 
   const { errors, hotel } = validateHotelPayload(req.body);
@@ -414,7 +401,7 @@ const updateHotelFromPage = async (req, res) => {
 
   const result = await updateHotelById(req.params.id, hotel);
   if (!result.matchedCount) {
-    return res.status(404).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 404);
   }
 
   return res.redirect(`/hotels/${req.params.id}`);
@@ -422,19 +409,19 @@ const updateHotelFromPage = async (req, res) => {
 
 const deleteHotelFromPage = async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
-    return res.status(400).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 400);
   }
 
   const result = await deleteHotelById(req.params.id);
   if (!result.deletedCount) {
-    return res.status(404).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 404);
   }
   return res.redirect('/hotels');
 };
 
 const rateHotelFromPage = async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
-    return res.status(400).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 400);
   }
 
   const score = Number(req.body.score);
@@ -446,7 +433,7 @@ const rateHotelFromPage = async (req, res) => {
 
   const result = await rateHotelById(req.params.id, score);
   if (!result.matchedCount) {
-    return res.status(404).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 404);
   }
 
   return res.redirect(`${nextPath}${nextPath.includes('?') ? '&' : '?'}rated=1`);
@@ -555,7 +542,6 @@ const rateHotelApi = async (req, res) => {
 };
 
 module.exports = {
-  ALLOWED_HOTEL_FIELDS,
   renderHotelsPage,
   renderNewHotelPage,
   createHotelFromPage,

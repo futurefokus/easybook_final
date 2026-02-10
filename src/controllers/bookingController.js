@@ -17,6 +17,8 @@ const { env } = require('../config/env');
 const { canAccessOwnerResource } = require('../middlewares/auth');
 
 const isAdmin = (req) => req.currentUser?.role === 'admin';
+const notFoundPagePath = path.join(process.cwd(), 'views', '404.html');
+const sendNotFoundPage = (res, statusCode = 404) => res.status(statusCode).sendFile(notFoundPagePath);
 
 const canManageBooking = (req, booking) => canAccessOwnerResource(req, booking?.userId);
 
@@ -185,12 +187,12 @@ const createBookingFromPage = async (req, res) => {
 
 const renderBookingDetailsPage = async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
-    return res.status(400).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 400);
   }
 
   const booking = await findBookingByIdWithDetails(req.params.id);
   if (!booking) {
-    return res.status(404).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 404);
   }
 
   if (!canManageBooking(req, booking)) {
@@ -221,12 +223,12 @@ const renderBookingDetailsPage = async (req, res) => {
 
 const renderEditBookingPage = async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
-    return res.status(400).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 400);
   }
 
   const booking = await findBookingByIdWithDetails(req.params.id);
   if (!booking) {
-    return res.status(404).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 404);
   }
 
   if (!canManageBooking(req, booking)) {
@@ -251,12 +253,12 @@ const renderEditBookingPage = async (req, res) => {
 
 const updateBookingFromPage = async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
-    return res.status(400).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 400);
   }
 
   const existing = await findBookingByIdWithDetails(req.params.id);
   if (!existing) {
-    return res.status(404).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 404);
   }
 
   if (!canManageBooking(req, existing)) {
@@ -303,12 +305,12 @@ const updateBookingFromPage = async (req, res) => {
 
 const deleteBookingFromPage = async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
-    return res.status(400).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 400);
   }
 
   const existing = await findBookingByIdWithDetails(req.params.id);
   if (!existing) {
-    return res.status(404).sendFile(path.join(process.cwd(), 'views', '404.html'));
+    return sendNotFoundPage(res, 404);
   }
 
   if (!canManageBooking(req, existing)) {

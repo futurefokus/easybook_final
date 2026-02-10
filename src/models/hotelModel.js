@@ -197,8 +197,6 @@ const rateHotelById = async (id, score) => {
 };
 
 module.exports = {
-  HOTEL_COLLECTION,
-  ALLOWED_HOTEL_FIELDS,
   buildFilterFromQuery,
   buildSortFromQuery,
   buildProjectionFromQuery,

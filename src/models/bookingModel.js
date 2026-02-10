@@ -158,15 +158,11 @@ const deleteBookingById = async (id) => {
   return getBookingsCollection().deleteOne({ _id: new ObjectId(id) });
 };
 
-const countBookings = async (filter = {}) => getBookingsCollection().countDocuments(filter);
-
 module.exports = {
-  BOOKING_COLLECTION,
   buildBookingFilterFromQuery,
   listBookingsWithDetails,
   findBookingByIdWithDetails,
   createBooking,
   updateBookingById,
-  deleteBookingById,
-  countBookings
+  deleteBookingById
 };

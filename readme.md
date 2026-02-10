@@ -81,3 +81,8 @@ npm start
 - `POST /api/bookings` (auth)
 - `PUT /api/bookings/:id` (owner or admin)
 - `DELETE /api/bookings/:id` (owner or admin)
+
+- npm.cmd run role -- list
+- npm.cmd run role -- show <username>
+- npm.cmd run role -- grant <username>
+- npm.cmd run role -- revoke <username>

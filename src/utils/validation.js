@@ -230,8 +230,6 @@ const validateBookingPayload = (payload, { partial = false } = {}) => {
 
 module.exports = {
   toTrimmedString,
-  normalizeAmenities,
-  evaluatePasswordRules,
   validateHotelPayload,
   validateRegisterPayload,
   validateBookingPayload

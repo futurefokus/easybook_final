@@ -54,29 +54,9 @@ const canAccessOwnerResource = (req, ownerId) => {
   return String(ownerId) === String(req.currentUser?.id || '');
 };
 
-const requireOwnerOrAdmin = (resolveOwnerId) => (req, res, next) => {
-  if (!isAuthenticated(req)) {
-    return requireAuth(req, res, next);
-  }
-
-  const ownerId = resolveOwnerId(req);
-  if (canAccessOwnerResource(req, ownerId)) {
-    return next();
-  }
-
-  if (isApiRequest(req)) {
-    return res.status(403).json({ error: 'Forbidden' });
-  }
-
-  return res.status(403).send('Forbidden');
-};
-
 module.exports = {
   attachCurrentUser,
-  isAuthenticated,
-  isAdmin,
   requireAuth,
   requireRole,
-  canAccessOwnerResource,
-  requireOwnerOrAdmin
+  canAccessOwnerResource
 };

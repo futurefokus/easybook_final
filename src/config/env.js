@@ -28,7 +28,6 @@ if (validationErrors.length > 0) {
 
 module.exports = {
   env: {
-    appName: 'EasyBooking',
     nodeEnv,
     isProduction,
     port,

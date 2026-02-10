@@ -3,12 +3,14 @@ const { renderView, safeHtml } = require('../utils/view');
 const { toTrimmedString } = require('../utils/validation');
 const { createContactRequest } = require('../models/contactModel');
 
+const sendStaticPage = (res, fileName) => res.sendFile(path.join(process.cwd(), 'views', fileName));
+
 const renderHomePage = (req, res) => {
-  res.sendFile(path.join(process.cwd(), 'views', 'index.html'));
+  sendStaticPage(res, 'index.html');
 };
 
 const renderAboutPage = (req, res) => {
-  res.sendFile(path.join(process.cwd(), 'views', 'about.html'));
+  sendStaticPage(res, 'about.html');
 };
 
 const renderContactTemplate = (res, {
@@ -41,11 +43,11 @@ const renderContactPage = (req, res) => {
 };
 
 const renderTermsPage = (req, res) => {
-  res.sendFile(path.join(process.cwd(), 'views', 'terms.html'));
+  sendStaticPage(res, 'terms.html');
 };
 
 const renderPrivacyPage = (req, res) => {
-  res.sendFile(path.join(process.cwd(), 'views', 'privacy.html'));
+  sendStaticPage(res, 'privacy.html');
 };
 
 const validateContactPayload = ({ name, phone, city, email, message }) => {
